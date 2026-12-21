@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "hello-devops.fullname" . }}-page
+  labels:
+    {{- include "hello-devops.labels" . | nindent 4 }}
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head><meta charset="utf-8"><title>hello-devops</title></head>
+    <body>
+      <h1>{{ .Values.config.message }}</h1>
+      <p>Release: {{ .Release.Name }} · Namespace: {{ .Release.Namespace }} · Chart version: {{ .Chart.Version }}</p>
+    </body>
+    </html>

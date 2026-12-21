@@ -1,0 +1,32 @@
+# Default values for the hello-devops chart.
+# Change these (or override them with -f values-dev.yaml) instead of editing templates.
+
+replicaCount: 1
+
+image:
+  repository: nginx
+  tag: "1.27-alpine"
+  pullPolicy: IfNotPresent
+
+# The message shown on the web page. It is stored in a ConfigMap and mounted
+# into the nginx container as its index page, so changing it and upgrading
+# the release is an easy way to see Helm and Argo CD react.
+config:
+  message: "Hello from Helm and Argo CD — this page is managed by a chart."
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  host: hello.local
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi

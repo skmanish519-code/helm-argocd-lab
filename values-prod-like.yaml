@@ -1,0 +1,18 @@
+# "Prod-like" overrides for practice only — this is still a lab, not production.
+# Shows how the same chart runs differently per environment: more replicas,
+# a different message, slightly larger resources. Ingress stays off unless
+# your test cluster has an ingress controller.
+# Use with: helm upgrade --install hello-devops ./charts/hello-devops -f values-prod-like.yaml
+replicaCount: 3
+config:
+  message: "PROD-LIKE environment — same chart, different values"
+ingress:
+  enabled: false
+  host: hello-prod-like.local
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi

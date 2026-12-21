@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-devops
+  namespace: argocd
+spec:
+  project: default
+  source:
+    # The Git repository Argo CD watches. This is the desired state.
+    repoURL: https://github.com/skmanish519-code/helm-argocd-lab
+    # Branch (or tag/commit) to follow.
+    targetRevision: main
+    # Folder inside the repo that holds the Helm chart.
+    path: charts/hello-devops
+    helm:
+      # Values file Argo CD passes to Helm when rendering the chart.
+      # Try changing this to ../../values-dev.yaml later and watch it sync.
+      valueFiles:
+        - values.yaml
+  destination:
+    # The cluster Argo CD deploys to ("in-cluster" = the cluster Argo CD runs in).
+    server: https://kubernetes.default.svc
+    namespace: hello-devops
+  syncPolicy:
+    automated:
+      # Delete resources that were removed from Git.
+      prune: true
+      # Undo manual changes made directly in the cluster (drift correction).
+      selfHeal: true
+    syncOptions:
+      # Create the destination namespace if it does not exist.
+      - CreateNamespace=true

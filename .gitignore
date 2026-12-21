@@ -1,0 +1,14 @@
+# Helm packaging output
+*.tgz
+charts/*/charts/
+
+# Local tooling / OS noise
+.DS_Store
+*.swp
+kubeconfig
+*.kubeconfig
+
+# Never commit credentials
+.env
+*.pem
+*.key
