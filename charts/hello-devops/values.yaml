@@ -5,7 +5,7 @@ replicaCount: 1
 
 image:
   repository: nginx
-  tag: "does-not-exist"
+  tag: "1.27-alpine"
   pullPolicy: IfNotPresent
 
 # The message shown on the web page. It is stored in a ConfigMap and mounted
